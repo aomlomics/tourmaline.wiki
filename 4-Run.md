@@ -65,6 +65,8 @@ snakemake dada2_pe_report_filtered
 
 #### View report
 
+Open the report HTML file (e.g., xx) using Chrome or Firefox.
+
 #### Reality check
 
 After completing denoising and core diversity analyses, determine if the results make sense by asking the following questions:
