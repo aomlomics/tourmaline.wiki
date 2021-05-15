@@ -11,7 +11,7 @@ Amplicon sequencing (metabarcoding) is a method whereby a single DNA locus in a 
 
 ### QIIME 2 
 
-[QIIME 2](https://qiime2.org/) ([Bolyen et al., 2019](https://doi.org/10.1038/s41587-019-0209-9)) is one of the most popular amplicon sequence analysis software tools available. It supports both DADA2 and Deblur denoising algorithms as well as a variety of downstream diversity and statistical analyses and visualizations. [Click here for a tutorial on QIIME 2.](https://github.com/lukenoaa/tutorials/tree/master/qiime2)
+[QIIME 2](https://qiime2.org/) ([Bolyen et al., 2019](https://doi.org/10.1038/s41587-019-0209-9)) is one of the most popular amplicon sequence analysis software tools available. It supports both DADA2 and Deblur denoising algorithms as well as a variety of downstream diversity and statistical analyses and visualizations. [Click here for a tutorial on QIIME 2.](https://github.com/aomlomics/tutorials/tree/master/qiime2)
 
 ### Snakemake
 
@@ -42,7 +42,7 @@ Before starting any bioinformatics workflow, it is important to assess your data
 
 ## Workflow overview
 
-The table below describes the basic steps of the Tourmaline workflow. For proper instructions, see the sections [Setup](https://github.com/lukenoaa/tourmaline/wiki/3-Setup) and [Run](https://github.com/lukenoaa/tourmaline/wiki/4-Run).
+The table below describes the basic steps of the Tourmaline workflow. For proper instructions, see the sections [Setup](https://github.com/aomlomics/tourmaline/wiki/3-Setup) and [Run](https://github.com/aomlomics/tourmaline/wiki/4-Run).
 
 In the file paths below, `{method}` is one of:
 
