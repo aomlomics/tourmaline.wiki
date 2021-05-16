@@ -61,11 +61,19 @@ snakemake dada2_pe_report_filtered
 # or dada2_se_report_filtered or deblur_se_report_filtered
 ```
 
+Note that the multiple sequence alignment and tree are rebuilt after filtering of representative sequences. Depending on the alignment program and parameters, alignment can take several hours to complete.
+
 ## Check the output
 
 #### View report
 
-Open the report HTML file (e.g., xx) using Chrome or Firefox.
+Open your HTML report (`03-reports/report_{method}_{filter}.html`) in [Chrome](https://www.google.com/chrome/) or [Firefox](https://www.mozilla.org/en-US/firefox/new/). To view the linked files: 
+
+* QZV (QIIME 2 visualization): click to download, then drag and drop in [https://view.qiime2.org](https://view.qiime2.org). Empress trees (e.g., `rooted_tree.qzv`) may take more than 10 minutes to load.
+* TSV (tab-separated values): click to download, then open in Microsoft Excel or Tabview (command line tool that comes with Tourmaline).
+* PDF (portable document format): click to open and view in new tab.
+
+Downloaded files can be deleted after viewing because they are already stored in your Tourmaline directory.
 
 #### Reality check
 
@@ -76,6 +84,15 @@ After completing denoising and core diversity analyses, determine if the results
 * Do the sequence alignment and tree look reasonable?
 * Do samples cluster in an expected way in PCoA space?
 * Do the taxonomic profiles match expected taxonomic compositions?
+
+## Modify intermediate files
+
+The parameters in `config.yaml` offer many options for customization, but you may want to process your data in a way that Tourmaline doesn't currently support.
+
+You can modify or replace any of the intermediate files in the workflow. As long as the filename and location are the same as the original file, Snakemake will recognize it and use it in the workflow. Here are some examples where this might be useful:
+
+* Alignment: Tourmaline builds the multiple sequence alignment of representative sequences *de novo* (with choice of 3 programs), but you could build it using a different method and then save the alignment as `02-output-{method}-{filter}/02-alignment-tree/aligned_repseqs.fasta` and `02-output-{method}-{filter}/02-alignment-tree/aligned_repseqs.qza`.
+* Tree: Tourmaline builds the tree of representative sequences *de novo* using FastTree, but you could build it using a different method (e.g., with `qiime fragment-insertion`) and then save the tree as `02-output-{method}-{filter}/02-alignment-tree/rooted_tree.qza`.
 
 ## Snakemake tips
 
