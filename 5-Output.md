@@ -16,10 +16,8 @@ repseqs_to_filter_deblur-se.tsv
 ### 01-imported
 
 ```
-fastq_count.csv
-fastq_count_describe.md
-fastq_illumina_run.log
-fastq_illumina_run.txt
+fastq_counts.tsv
+fastq_counts_describe.md
 fastq_pe.qza
 fastq_summary.qzv
 refseqs.qza
@@ -34,7 +32,7 @@ repseqs.fasta
 repseqs.qza
 repseqs.qzv
 repseqs_amplicon_type.txt
-repseqs_lengths.txt
+repseqs_lengths.tsv
 table.biom
 table.qza
 table.qzv
@@ -56,17 +54,17 @@ taxonomy.tsv
 ```
 aligned_repseqs.fasta
 aligned_repseqs.qza
-aligned_repseqs_gaps.txt
+aligned_repseqs_gaps.tsv
 aligned_repseqs_outliers.tsv
 outliers.qza
 outliers.tsv
 repseqs_properties.pdf
 repseqs_properties.tsv
+repseqs_properties_describe.md
 repseqs_to_filter_outliers.tsv
 repseqs_to_filter_unassigned.tsv
 rooted_tree.qza
 rooted_tree.qzv
-unmasked_aligned_repseqs.qza
 unrooted_tree.qza
 ```
 
