@@ -54,10 +54,6 @@ BiocManager::install("msa")
 BiocManager::install("odseq")
 ```
 
-#### Tourmaline
-
-Finally, you will install Tourmaline. "Installation" here is just copying the files to your computer. You will do this in the next step by "cloning" a copy of the GitHub repository.
-
 ### Option 2: Docker container
 
 An alternative to the native installation is a Docker container. Here are the steps to follow:
