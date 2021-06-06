@@ -482,7 +482,7 @@ Finally, reactivate your `qiime2-2021.2` environment and run ***fastqc_per_base_
 ```
 cd /path/to/tourmaline
 scripts/fastqc_per_base_sequence_quality_dropoff.py \
---input /path/to/fastq/fastqc-R1/multiqc_data/mqc_fastqc_per_base_sequence_quality_plot_1.txt \
+--input 00-data/fastq/fastqc-R1/multiqc_data/mqc_fastqc_per_base_sequence_quality_plot_1.txt \
 --cutoff 0.85
 ```
 
