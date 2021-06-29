@@ -26,8 +26,9 @@ If you have used QIIME 2 before, you might be wondering which QIIME 2 commands T
 * Denoising with DADA2 (paired-end and single-end) and Deblur (single-end)
 * Feature classification (taxonomic assignment) with options of naive Bayes, consensus BLAST, and consensus VSEARCH
 * Feature filtering by taxonomy, sequence length, feature ID, and abundance/prevalence
-* Interactive taxonomy barplot (.qzv)
 * De novo multiple sequence alignment with MUSCLE, Clustal Omega, or MAFFT (with masking) and tree building with FastTree
+* Outlier detection with odseq
+* Interactive taxonomy barplot (.qzv)
 * Tree visualization using Empress (.qzv)
 * Alpha diversity, alpha rarefaction, and alpha group significance with four metrics: Faith's phylogenetic diversity, observed features, Shannon diversity, and Pielou's evenness (.qzv)
 * Beta diversity distances, principal coordinates, Emperor plots, and beta group significance (one metadata column) with four metrics: unweighted UniFrac, weighted UniFrac, Jaccard distance, and Bray-Curtis distance (.qzv)
