@@ -42,7 +42,7 @@ Before starting any bioinformatics workflow, it is important to assess your data
 
 ## Workflow overview
 
-The table below describes the basic steps of the Tourmaline workflow. For proper instructions, see the sections [Setup](https://github.com/aomlomics/tourmaline/wiki/3-Setup) and [Run](https://github.com/aomlomics/tourmaline/wiki/4-Run).
+The table below describes the basic steps of the Tourmaline workflow. Further instructions are provided in the sections [Setup](https://github.com/aomlomics/tourmaline/wiki/3-Setup) and [Run](https://github.com/aomlomics/tourmaline/wiki/4-Run).
 
 In the file paths below, `{method}` is one of:
 
