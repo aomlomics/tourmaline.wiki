@@ -37,8 +37,6 @@ conda env create -n qiime2-2021.2 --file qiime2-2021.2-py36-osx-conda.yml
 Third, activate your QIIME 2 environment and install Snakemake and other dependencies:
 
 ```
-wget https://data.qiime2.org/distro/core/qiime2-2021.2-py36-osx-conda.yml
-conda env create -n qiime2-2021.2 --file qiime2-2021.2-py36-osx-conda.yml
 conda activate qiime2-2021.2
 conda install -c bioconda snakemake biopython muscle clustalo tabulate pandoc tabview
 pip install git+https://github.com/biocore/empress.git
