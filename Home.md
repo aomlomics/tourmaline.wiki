@@ -32,6 +32,7 @@ If you have used QIIME 2 before, you might be wondering which QIIME 2 commands T
 * Tree visualization using [Empress](https://doi.org/10.1128/mSystems.01216-20)
 * Alpha diversity, alpha rarefaction, and alpha group significance with four metrics: Faith's phylogenetic diversity, observed features, Shannon diversity, and Pielou’s evenness
 * Beta diversity distances, principal coordinates, [Emperor](https://doi.org/10.1186/2047-217x-2-16) plots, and beta group significance (one metadata column) with four metrics: unweighted and weighted [UniFrac](https://doi.org/10.1038/ismej.2010.133), Jaccard distance, and Bray–Curtis distance
+* Robust Aitchison PCA and biplot ordination using [DEICODE](https://doi.org/10.1128/mSystems.00016-19)
 
 ### Where can I learn more about Tourmaline?
 
