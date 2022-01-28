@@ -72,6 +72,7 @@ Activate the environment and install the other Conda- or PIP-installable depende
 ```
 conda activate qiime2-2021.2
 conda install -c bioconda snakemake biopython muscle clustalo tabulate pandoc tabview
+conda install -c conda-forge deicode
 pip install git+https://github.com/biocore/empress.git
 qiime dev refresh-cache
 ```
