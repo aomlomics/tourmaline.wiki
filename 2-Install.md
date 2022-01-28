@@ -4,7 +4,7 @@ Tourmaline requires the following software:
 
 * Conda
 * QIIME 2 version 2021.2
-* QIIME 2 plugin: empress
+* QIIME 2 plugins: deicode, empress
 * Snakemake
 * Python packages: biopython, tabulate
 * R packages: msa, odseq
@@ -39,6 +39,7 @@ Third, activate your QIIME 2 environment and install Snakemake and other depende
 ```
 conda activate qiime2-2021.2
 conda install -c bioconda snakemake biopython muscle clustalo tabulate pandoc tabview
+conda install -c conda-forge deicode
 pip install git+https://github.com/biocore/empress.git
 qiime dev refresh-cache
 ```
