@@ -69,27 +69,32 @@ Below are the full contents of `config.yaml` with the default settings:
 
 # METADATA FILE
 
-# metadata file should be saved as: 00-data/metadata.tsv
+# metadata file must be named as follows (or use symbolic link):
+# - 00-data/metadata.tsv
 
 # FASTQ DATA (choose one option)
 
-# option 1 - if you want to start from manifest files and import per-sample fastq sequences, name your manifest file(s) as follows:
-# paired-end sequences: 00-data/manifest_pe.csv
-# single-end sequences: 00-data/manifest_se.csv
+# option 1 - if you want to start from manifest files and import per-sample fastq sequences,
+# name your manifest file(s) as follows (or use symbolic links):
+# - paired-end sequences: 00-data/manifest_pe.csv
+# - single-end sequences: 00-data/manifest_se.csv
 
-# option 2 - if your fastq sequences are already archived in qza format, name your qza file(s) as follows:
-# paired-end sequences: 01-imported/fastq_pe.qza
-# single-end sequences: 01-imported/fastq_se.qza
+# option 2 - if your fastq sequences are already archived in qza format,
+# name your qza file(s) as follows (or use symbolic links):
+# - paired-end sequences: 01-imported/fastq_pe.qza
+# - single-end sequences: 01-imported/fastq_se.qza
 
 # REFERENCE DATABASE (choose one option)
 
-# option 1 - if your reference database is not yet imported, name your reference fna and tsv files as follows:
-# reference sequences: 00-data/refseqs.fna
-# reference taxonomy: 00-data/reftax.tsv
+# option 1 - if your reference database is not yet imported, 
+# name your reference fna and tsv files as follows (or use symbolic links):
+# - reference sequences: 00-data/refseqs.fna
+# - reference taxonomy: 00-data/reftax.tsv
 
-# option 2 - if your reference database is already archived in qza format, name your your qza files as follows:
-# reference sequences: 01-imported/refseqs.qza
-# reference taxonomy: 01-imported/reftax.qza
+# option 2 - if your reference database is already archived in qza format,
+# name your your qza files as follows (or use symbolic links):
+# - reference sequences: 01-imported/refseqs.qza
+# - reference taxonomy: 01-imported/reftax.qza
 
 # DENOISE
 
