@@ -4,6 +4,8 @@ Now we are ready to start running Tourmaline commands using the `snakemake` comm
 
 Note that any of the commands below can be run with various options, including `--printshellcmds` to see the shell commands being executed and `--dryrun` to display which rules would be run but not execute them.
 
+Tourmaline will automatically check if the required input files and parameters are provided properly before running, and will generate an error with feedback if they are not.
+
 ### Unfiltered mode
 
 The first command is `snakemake dada2_pe_denoise`, which imports the FASTQ files and the reference database (if not already present in directory `01-imported`), summarizes the FASTQ data, runs denoising using DADA2, and summarizes and visualizes the output feature table and representative sequences (for DADA2, the representative sequences are amplicon sequence variants or ASVs). 
