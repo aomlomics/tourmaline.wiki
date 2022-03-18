@@ -42,10 +42,10 @@ snakemake dada2_pe_report_unfiltered
 
 After viewing the *unfiltered* results—the taxonomy summary and taxa barplot, the representative sequence summary plot and table, or the list of unassigned and potential outlier representative sequences—the user may wish to filter (remove) certain taxonomic groups or representative sequences. If so, the user should first check the following parameters and/or files:
 
-* choose feature IDs (rows) from `repseqs_to_filter_unassigned.tsv` and `repseqs_to_filter_outliers.tsv` to include in `repseqs_to_filter_dada2-pe.tsv` in `00-data`;
+* copy `2-output-dada2-pe-unfiltered/02-alignment-tree/repseqs_to_filter_outliers.tsv` to `00-data/repseqs_to_filter_dada2-pe.tsv` to filter outliers, or manually include feature IDs in `00-data/repseqs_to_filter_dada2-pe.tsv` to filter those feature IDs (change "dada2-pe" to "dada2-se" or "deblur-se" as appropriate);
 *  `exclude_terms` in `config.yaml` – add taxa to exclude from representative sequences, if desired;
 *  `repseq_min_length` and `repseq_max_length` in `config.yaml` – set minimum and/or maximum lengths for filtering representative sequences, if desired;
-*  `repseq_min_abundance` and `repseq_min_prevalence` in `config.yaml` – set minimum abundance and/or prevalence values for filtering representative sequences, if desired. 
+*  `repseq_min_abundance` and `repseq_min_prevalence` in `config.yaml` – set minimum abundance and/or prevalence values for filtering representative sequences, if desired.
 
 The user can then run the *filtered* mode of the workflow.
 
@@ -63,7 +63,7 @@ snakemake dada2_pe_report_filtered
 # or dada2_se_report_filtered or deblur_se_report_filtered
 ```
 
-Note that the multiple sequence alignment and tree are rebuilt after filtering of representative sequences. Depending on the alignment program and parameters, alignment can take several hours to complete.
+Note that the multiple sequence alignment and tree are rebuilt after filtering representative sequences. Depending on the alignment program and parameters, alignment can take several hours to complete.
 
 ## Check the output
 
