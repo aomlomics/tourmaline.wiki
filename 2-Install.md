@@ -17,7 +17,7 @@ Note: Tabview is not technically a dependency of Tourmaline, but it's incredibly
 
 ### Option 1: Native installation
 
-The native installation builds on the Conda installation of QIIME 2.
+The native installation builds on the Conda installation of QIIME 2. If you have a Mac with an Apple M1 chip, the conda installation may not work for you at this time due to incompatibilities of the R Bioconductor packages with the M1 architecture. We recommend following the Docker installation. 
 
 #### Conda
 
@@ -87,6 +87,12 @@ Now create and run a container:
 
 ```
 docker run -v $HOME:/data -it aomlomics/tourmaline
+```
+
+If installing on a Mac with an Apple M1 chip, run the Docker image with the `--platform linux/amd64` command. It will take a few minutes for the image to load the first time it is run.
+
+```
+docker run --platform linux/amd64 -v $HOME:/data -it aomlomics/tourmaline
 ```
 
 #### External files
