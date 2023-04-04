@@ -6,6 +6,14 @@ Note that any of the commands below can be run with various options, including `
 
 Tourmaline will automatically check if the required input files and parameters are provided properly before running, and will generate an error with feedback if they are not.
 
+If you want Snakemake to run with more than 1 computational thread, you must provide the maximum number of threads you want with the `snakemake --cores` parameter. If the `config.yaml` file specifies more threads than the number specified by `--cores``, it will scale down to match the `--cores` value.
+
+Example, running with 5 cores:
+
+```
+snakemake dada2_pe_denoise --cores 5
+```
+
 ### Unfiltered mode
 
 The first command is `snakemake dada2_pe_denoise`, which imports the FASTQ files and the reference database (if not already present in directory `01-imported`), summarizes the FASTQ data, runs denoising using DADA2, and summarizes and visualizes the output feature table and representative sequences (for DADA2, the representative sequences are amplicon sequence variants or ASVs). 
