@@ -6,7 +6,7 @@ Note that any of the commands below can be run with various options, including `
 
 Tourmaline will automatically check if the required input files and parameters are provided properly before running, and will generate an error with feedback if they are not.
 
-If you want Snakemake to run with more than 1 computational thread, you must provide the maximum number of threads you want with the `snakemake --cores` parameter. If the `config.yaml` file specifies more threads than the number specified by `--cores``, it will scale down to match the `--cores` value.
+If you want Snakemake to run with more than 1 computational thread, you must provide the maximum number of threads you want with the `snakemake --cores` parameter. If the `config.yaml` file specifies more threads than the number specified by `--cores`, it will scale down to match the `--cores` value.
 
 Example, running with 5 cores:
 
