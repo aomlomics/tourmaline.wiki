@@ -48,7 +48,13 @@ config.yaml
 01-imported/classifier.qza
 ```
 
-Check all the files. If everything looks good, you can breeze through the rest of the setup. You only need to make any new changes you want to the parameters in `config.yaml`. In some cases you may want to delete files you want to be regenerated.
+Check all the files. If everything looks good, you can breeze through the rest of the setup. You only need to make any new changes you want to the parameters in `config.yaml`. In some cases you may want to delete files you want to be regenerated.  
+
+If you manually copy over output files from a previous Tourmaline run that you do not want to be regenerated (eg, 02-output-{method}-unfiltered), you should use the `cp -p` flag to preserve timestamps.
+
+```
+cp -rp tourmaline-old/02-output-dada2-pe-unfiltered/ tourmaline-new/
+```
 
 ## Config file 
 
