@@ -64,3 +64,10 @@ and `{filter}` is one of:
 | Representative sequence curation    | `snakemake {method}_diversity_{filter}` | `02-output-{method}/02-alignment-tree` (multiple files) |
 | Core diversity analyses             | `snakemake {method}_diversity_{filter}` | `02-output-{method}-{filter}/03-alpha-diversity/` `02-output-{method}-{filter}/04-beta-diversity/` (multiple files) |
 | Report                              | `snakemake {method}_report_{filter}`    | `03-reports/report_{method}_{filter}.html`                            |
+
+## Contact us 
+
+* Questions? Join the conversation on [gitter](https://matrix.to/#/#aomlomics_tourmaline:gitter.im).
+* Have a feature request? Raise an issue on [GitHub](https://github.com/aomlomics/tourmaline/issues).
+
+ 
