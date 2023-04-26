@@ -5,6 +5,7 @@
 * [Methods](https://github.com/aomlomics/tourmaline/wiki/1-Background#methods)
 * [Assessing your data](https://github.com/aomlomics/tourmaline/wiki/1-Background#assessing-your-data)
 * [Workflow overview](https://github.com/aomlomics/tourmaline/wiki/1-Background#workflow-overview)
+* [Contact us](https://github.com/aomlomics/tourmaline/wiki/1-Background#contact-us)
 
 #### [2 Install](https://github.com/aomlomics/tourmaline/wiki/2-Install)
 
