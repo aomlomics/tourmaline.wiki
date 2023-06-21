@@ -403,7 +403,7 @@ qiime tools import \
 --output-path 01-imported/reftax.qza
 ```
 
-If you already have the .qza files, you can put them files in your databases directory (somewhere on your computer) and create symbolic links to them in `01-imported`. Tourmaline will see these files and skip the step that creates them (you can change the filenames `refseqs.qza` and `reftax.qza` in `config.yaml`, but we don't recommend it):
+If you already have the .qza files, you can put them in your databases directory (somewhere on your computer) and create symbolic links to them in `01-imported`. Tourmaline will see these files and skip the step that creates them (you can change the filenames `refseqs.qza` and `reftax.qza` in `config.yaml`, but we don't recommend it):
 
 ```
 cd /path/to/tourmaline-myproject/01-imported
