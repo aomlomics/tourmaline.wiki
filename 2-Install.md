@@ -3,33 +3,31 @@
 Tourmaline requires the following software:
 
 * Conda
-* QIIME 2 version 2021.2
+* QIIME 2 version 2023.2
 * QIIME 2 plugins: deicode, empress
 * Snakemake
 * Python packages: biopython, tabulate
 * R packages: msa, odseq
-* Multiple sequence alignment tools: clustalo, muscle
-* Other command-line tools: pandoc, tabview
-
-Note: Tabview is not technically a dependency of Tourmaline, but it's incredibly useful for viewing tab- or comma-delimited files in your Terminal. It works like `less`; just type `tabview FILE` instead of `less FILE`. Once you've used it, you'll want to install it in every Conda environment you make!
+* Multiple sequence alignment tools: clustalo, muscle v5
+* Other command-line tools: pandoc
 
 ## Installation options
 
 ### Option 1: Native installation
 
-The native installation builds on the Conda installation of QIIME 2. If you have a Mac with an Apple M1 chip, the conda installation may not work for you at this time due to incompatibilities of the R Bioconductor packages with the M1 architecture. We recommend following the Docker installation. 
+The native installation builds on the Conda installation of QIIME 2. 
 
 #### Conda
 
-First, if you don't have Conda installed on your machine, install [Miniconda](https://conda.io/miniconda.html) for your operating system (Python 3.7+ version).
+First, if you don't have Conda installed on your machine, install [Miniconda](https://conda.io/miniconda.html) for your operating system (Python 3.8+ version).
 
 #### QIIME 2
 
-Second, install QIIME 2 in a Conda environment, if you haven't already. See the instructions at [qiime2.org](https://docs.qiime2.org/2021.2/install/native/). For example, on macOS these commands will install QIIME 2 inside a Conda environment called `qiime2-2021.2` (for Linux, change "osx" to "linux"):
+Second, install QIIME 2 in a Conda environment, if you haven't already. See the instructions at [qiime2.org](https://docs.qiime2.org/2023.2/install/native/). For example, on macOS these commands will install QIIME 2 inside a Conda environment called `qiime2-2023.2` (for Linux, change "osx" to "linux"):
 
 ```
-wget https://data.qiime2.org/distro/core/qiime2-2021.2-py36-osx-conda.yml
-conda env create -n qiime2-2021.2 --file qiime2-2021.2-py36-osx-conda.yml
+wget https://data.qiime2.org/distro/core/qiime2-2023.2-py38-osx-conda.yml
+conda env create -n qiime2-2023.2 --file qiime2-2023.2-py38-osx-conda.yml
 ```
 
 #### Snakemake and other dependencies
@@ -37,20 +35,12 @@ conda env create -n qiime2-2021.2 --file qiime2-2021.2-py36-osx-conda.yml
 Third, activate your QIIME 2 environment and install Snakemake and other dependencies:
 
 ```
-conda activate qiime2-2021.2
-conda install -c bioconda snakemake biopython muscle clustalo tabulate pandoc tabview
+conda activate qiime2-2023.2
+conda install -c conda-forge -c bioconda snakemake biopython muscle clustalo tabulate
 conda install -c conda-forge deicode
 pip install git+https://github.com/biocore/empress.git
 qiime dev refresh-cache
-```
-
-Finally, open R by entering `R` and install the R dependencies (if prompted, enter "n" to update none of the packages):
-
-```
-if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
-BiocManager::install("msa")
-BiocManager::install("odseq")
+conda install -c bioconda bioconductor-msa bioconductor-odseq
 ```
 
 ### Option 2: Docker container
