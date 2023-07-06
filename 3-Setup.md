@@ -70,42 +70,53 @@ Below are the full contents of `config.yaml` with the default settings:
 
 ```
 # config.yaml - configuration file for the Tourmaline Snakemake workflow
-# - the user MUST edit these parameters before running with their own data
-# - see https://github.com/aomlomics/tourmaline/wiki for detailed instructions
+# Compatable with qiime2-2023.2
+# User MUST edit these parameters before running their own data.
+# Detailed instructions: https://github.com/aomlomics/tourmaline/wiki.
 
 # METADATA FILE
 
-# metadata file must be named as follows (or use symbolic link):
+# Metadata file must be named as follows (or use symbolic link):
 # - 00-data/metadata.tsv
+
+# Standardization is recommended through use of MIxS/MIMARKS (https://gensc.org/mixs/) column headers, for example:
+# - submitted_to_insdc: {boolean}
+# - investigation_type: [eukaryote|bacteria_archaea|plasmid|virus|organelle|metagenome|metatranscriptome|mimarks-survey|mimarks-specimen|misag|mimag|miuvig]
+# - project_name: {text}
+# - experimental_factor (text or EFO and/or OBI): {termLabel} {[termID]}|{text}
+# - lat_lon (decimal degrees): {float} {float}
 
 # FASTQ DATA (choose one option)
 
-# option 1 - if you want to start from manifest files and import per-sample fastq sequences,
-# name your manifest file(s) as follows (or use symbolic links):
+# Option 1 - if you want to start from manifest files and import per-sample fastq sequences,
+# Name your manifest file(s) as follows (or use symbolic links):
 # - paired-end sequences: 00-data/manifest_pe.csv
 # - single-end sequences: 00-data/manifest_se.csv
 
-# option 2 - if your fastq sequences are already archived in qza format,
-# name your qza file(s) as follows (or use symbolic links):
+# Option 2 - if your fastq sequences are already archived in qza format,
+# Name your qza file(s) as follows (or use symbolic links):
 # - paired-end sequences: 01-imported/fastq_pe.qza
 # - single-end sequences: 01-imported/fastq_se.qza
 
 # REFERENCE DATABASE (choose one option)
 
-# option 1 - if your reference database is not yet imported, 
-# name your reference fna and tsv files as follows (or use symbolic links):
+# Option 1 - if your reference database is not yet imported, 
+# Name your reference fna and tsv files as follows (or use symbolic links):
 # - reference sequences: 00-data/refseqs.fna
 # - reference taxonomy: 00-data/reftax.tsv
 
-# option 2 - if your reference database is already archived in qza format,
-# name your your qza files as follows (or use symbolic links):
+# Option 2 - if your reference database is already archived in qza format,
+# Name your your qza files as follows (or use symbolic links):
 # - reference sequences: 01-imported/refseqs.qza
 # - reference taxonomy: 01-imported/reftax.qza
 
+# Provide a descriptive name for the reference database used, no spaces (e.g., original file name, source and version)
+database_name: silva-138-99-515-806_q2-2021.2
+
 # DENOISE
 
-# dada2 paired-end
-# qiime command: qiime dada2 denoise-paired
+# DADA2 PAIRED-END
+# For more info run: qiime dada2 denoise-paired --help
 
 dada2pe_trunc_len_f: 240
 dada2pe_trunc_len_r: 190
@@ -120,8 +131,8 @@ dada2pe_min_fold_parent_over_abundance: 1
 dada2pe_n_reads_learn: 1000000
 dada2pe_hashed_feature_ids: --p-hashed-feature-ids
 
-# dada2 single-end
-# qiime command: qiime dada2 denoise-single
+# DADA2 SINGLE-END
+# For more info run: qiime dada2 denoise-single --help
 
 dada2se_trunc_len: 240
 dada2se_trim_left: 0
@@ -133,8 +144,8 @@ dada2se_min_fold_parent_over_abundance: 1
 dada2se_n_reads_learn: 1000000
 dada2se_hashed_feature_ids: --p-hashed-feature-ids
 
-# deblur (single-end)
-# qiime command: qiime deblur denoise-other
+# DEBLUR SINGLE-END
+# For more info run: qiime deblur denoise-other --help
 
 deblur_trim_length: 240
 deblur_sample_stats: --p-sample-stats
@@ -147,29 +158,35 @@ deblur_hashed_feature_ids: --p-hashed-feature-ids
 
 # TAXONOMIC CLASSIFICATION
 
-# taxonomic classification of the representative sequences
+# Taxonomic classification of the representative sequences.
 # - method: choose from: naive-bayes, consensus-blast, consensus-vsearch
 # - parameters: add arbitrary parameters or at least one parameter; see "qiime feature-classifier COMMAND --help"
+# For more info run: qiime feature-classifier [fit-classifier-naive-bayes|classify-sklearn|classify-consensus-blast|classify-consensus-vsearch] --help
 classify_method: consensus-vsearch
 classify_parameters: --verbose
 
+# Table of feature counts per sample collapsed by chosen taxonomic level.
+# taxa_level - taxonomic level at which the features should be collapsed. Default 7
+# For more info run: qiime taxa collapse --help
+classify_taxalevel: 7
+
 # MULTIPLE SEQUENCE ALIGNMENT
 
-# multiple sequence alignment of the representative sequences
-# - method: choose from: muscle, clustalo, mafft
-# - muscle_maxiters: maximum number of iterations (integer, default 16)
-# - muscle_diags: choose from: -diags (find diagonals - faster for similar sequences) or leave blank
+# Multiple sequence alignment of the representative sequences.
+# - method: choose from: muscle v5, clustalo, mafft
+# - muscle_iters: number of refinement iterations (integer, default 100)
+# For more info run: muscle, clustalo --help, qiime alignment [mafft|mask] --help
 
 alignment_method: muscle
-alignment_muscle_maxiters: 2
-alignment_muscle_diags: -diags
+alignment_muscle_iters: 50
 
 # OUTLIER DETECTION
 
-# representative sequence outlier detection using odseq
+# Representative sequence outlier detection using odseq.
 # - distance_metric: choose from: linear, affine
 # - bootstrap_replicates: number of bootstrap replicates (integer)
 # - threshold: probability to be at right of the bootstrap scores distribution (float)
+# For more info see: https://www.bioconductor.org/packages/release/bioc/html/odseq.html
 
 odseq_distance_metric: linear
 odseq_bootstrap_replicates: 100
@@ -177,7 +194,7 @@ odseq_threshold: 0.025
 
 # SUBSAMPLING (RAREFACTION)
 
-# subsample (rarefy) data to have an even number of observations per sample
+# Subsample (rarefy) data to have an even number of observations per sample.
 # - core_sampling_depth: subsampling depth for core diversity analyses
 # - alpha_max_depth: maximum subsampling depth for alpha diversity rarefaction analysis
 
@@ -186,7 +203,7 @@ alpha_max_depth: 500
 
 # BETA GROUP SIGNIFICANCE
 
-# statistical test for difference between samples grouped by a metadata variable (column)
+# Statistical test for difference between samples grouped by a metadata variable (column).
 # - column: metadata column to test beta group significance; this column must appear in the metadata file 00-data/metadata.tsv
 # - method: choose from: permanova, anosim, permdisp
 # - pairwise: choose from: --p-no-pairwise, --p-pairwise (can be very slow)
@@ -197,13 +214,14 @@ beta_group_pairwise: --p-pairwise
 
 # DEICODE BETA DIVERSITY
 
-# robust Aitchison PCA (and biplot ordination) with automatically estimated underlying low-rank structure
-# parameters are set to recommended defaults
+# Robust Aitchison PCA (and biplot ordination) with automatically estimated underlying low-rank structure.
+# Parameters are set to recommended defaults:
 # - min_sample_count: minimum sum cutoff of samples across all features
 # - min_feature_count: minimum sum cufoff of features across all samples
 # - min_feature_frequency: minimum percentage of samples a feature must appear with value greater than zero
 # - max_iterations: number of iterations to optimize the solution
 # - num_features: number of most important features (arrows) to display in the biplot ordination
+# For more info run: qiime deicode auto-rpca --help
 
 deicode_min_sample_count: 500
 deicode_min_feature_count: 10
@@ -213,60 +231,71 @@ deicode_num_features: 5
 
 # REPORT THEME
 
-# report theme for html version
-# choose from: github, gothic, newsprint, night, pixyll, whitey
+# Report theme for html version.
+# Choose from: github, gothic, newsprint, night, pixyll, whitey.
 
 report_theme: github
 
 # FILTERING
 
-# filtering is implemented by filtering commands only, eg "snakemake dada2_pe_report_filtered", and is applied to each of:
-#  1. representative sequences
-#  2. taxonomy
-#  3. feature table
+# Filtering is implemented by filtering commands only, eg "snakemake dada2_pe_report_filtered", and is applied to each of
+# representative sequences, taxonomy, and feature table.
 
-# filter by FEATURE ID
-# - these feature metadata tsv files have a header line with two columns: 1. "featureid", 2. anything
-# - to create a feature metadata file for filtering repseqs:
-#     1. go to 02-output-{method}-{filter}/02-alignment-tree
-#     2. merge (removing duplicates) or copy repseqs_to_filter_outliers.tsv and/or repseqs_to_filter_unassigned.tsv
-#     3. rename to the file name below corresponding to your method:
-#          00-data/repseqs_to_filter_dada2-pe.tsv
-#          00-data/repseqs_to_filter_dada2-se.tsv
-#          00-data/repseqs_to_filter_deblur-se.tsv
-# - these paths are hard-coded (they must match those above), not specified in config.yaml
-# - TO SKIP FILTERING BY FEATURE ID: provide only nonsense feature IDs in the above files (default) or don't run filtering commands
+# FILTER SAMPLES BY ID
+# The file of sample IDs to be removed must have the sample IDs in the 1st column with a header line. Any number of additional columns can be added.
+# The file must be named 00-data/samples_to_filter_{method}.tsv, where method is dada2-pe, dada2-se, or deblur-se.
+# For more info run: qiime feature-table filter-samples --help
+# TO SKIP FILTERING BY SAMPLE ID: provide a file with only headers (default) or don't run filtering commands.
 
-# filter by TAXONOMY
-# - features with taxonomy containing these terms will be filtered
-# - separate terms with commas (e.g., mitochondria,chloroplast,eukaryota)
-# - terms are not case-sensitive
-# - TO SKIP FILTERING BY TAXONOMY: provide a nonsense term or don't run filtering commands
+# FILTER SAMPLES BY METADATA
+# Samples can be removed or retained based on their metadata, using SQLite WHERE-clause syntax inside double quotes.
+# For more info run: qiime feature-table filter-samples --help
+# TO SKIP FILTERING BY SAMPLE METADATA: provide "none" (default) or don't run filtering commands.
+# EXAMPLE: "[region]='Open Water'"
+metadata_filter: none
 
-exclude_terms: unassigned,eukaryota
+# FILTER BY FEATURE ID
+# The file of feature IDs to be filtered must have a header line with two columns: 1. "featureid", 2. anything.
+# The file must be named 00-data/repseqs_to_filter_{method}.tsv, where method is dada2-pe, dada2-se, or deblur-se.
+# If filtering outliers, just copy 02-output-{method}-{filter}/02-alignment-tree/repseqs_to_filter_outliers.tsv to the above filename.
+# Add any additional feature IDs to be filtered (no duplicates allowed).
+# For more info run: qiime feature-table [filter-seqs|filter-features] --help
+# TO SKIP FILTERING BY FEATURE ID: provide only nonsense feature IDs in the above files (default) or don't run filtering commands.
 
-# filter by LENGTH
-# - set minimum and maximum sequence lengths to filter representative sequences by
-# - limits are inclusive, ie, greater than or equal to minimum, less than or equal to maximum
-# - TO SKIP FILTERING BY LENGTH: set values to extreme values, eg (0, 10000) or don't run filtering commands
+# FILTER BY TAXONOMY
+# Features with taxonomy containing these terms will be filtered.
+# Separate terms with commas (e.g., mitochondria,chloroplast,eukaryota,unassigned).
+# Terms are not case-sensitive.
+# For more info run: qiime taxa filter-seqs --help
+# TO SKIP FILTERING BY TAXONOMY: provide a nonsense term or don't run filtering commands.
+
+exclude_terms: eukaryota,archaea,mitochondria,chloroplast,unassigned
+
+# FILTER BY LENGTH
+# Set minimum and maximum sequence lengths to filter representative sequences by.
+# Limits are inclusive, ie, greater than or equal to minimum, less than or equal to maximum.
+# For more info run: qiime feature-table filter-seqs --help
+# TO SKIP FILTERING BY LENGTH: set values to extreme values, eg (0, 10000) or don't run filtering commands.
 
 repseq_min_length: 0
 repseq_max_length: 260
 
-# filter by ABUNDANCE & PREVALENCE
-# - set minimum abundance/prevalence limits for filtering
-# - limit is inclusive, ie, greater than or equal to minimum
-# - TO SKIP FILTERING BY ABUNDANCE/PREVALENCE: set values to 0 or don't run filtering commands
+# FILTER BY ABUNDANCE & PREVALENCE
+# Set minimum abundance/prevalence limits for filtering.
+# Values are floats range(0,1)
+# Limit is inclusive, ie, greater than or equal to minimum. Samples with frequency of 0 after filtering will also be removed.
+# For more info run: qiime feature-table filter-features-conditionally --help
+# TO SKIP FILTERING BY ABUNDANCE/PREVALENCE: set values to 0 or don't run filtering commands.
 
-repseq_min_abundance: 0
-repseq_min_prevalence: 0
+repseq_min_abundance: 0.01
+repseq_min_prevalence: 0.1
 
 # THREADS
 
-# - max number of threads for individual rules
-# - threads used will be the lower of this and snakemake parameter --cores
-# - other_threads is used for all other rules, regardless if they can use multiple threads, 
-#   because it prevents multiple rules from running simultaneously with --cores >1
+# Max number of threads for individual rules.
+# Threads used will be the lower of this and snakemake parameter --cores.
+# Parameter other_threads is used for all other rules, regardless if they can use multiple threads, 
+# because it prevents multiple rules from running simultaneously with --cores >1.
 
 dada2pe_threads: 8
 dada2se_threads: 8
@@ -289,7 +318,7 @@ Edit the configuration file `config.yaml` to change DADA2/Deblur parameters, sub
 | `deblur_trim_length`                                         | Truncate bases (integer) from the 3' (right) ends of reads in Deblur. | Choose values that maximize length but remove low-quality ends. See the section below "Sequence quality control and choice of truncation length" for instructions on using the included script *fastqc_per_base_sequence_quality_dropoff.py*. | [deblur denoise-other](https://docs.qiime2.org/2023.2/plugins/available/deblur/denoise-other/) |
 | `dada2pe_pooling_method` `dada2se_pooling_method`            | DADA2 pooling method.                                        | Choose `pseudo` for pseudo-pooling or `independent` for no pooling. | [dada2 denoise-paired](https://docs.qiime2.org/2023.2/plugins/available/dada2/denoise-paired/); [dada2 denoise-single](https://docs.qiime2.org/2023.2/plugins/available/dada2/denoise-single/) |
 | `dada2pe_chimera_method` `dada2se_chimera_method`            | DADA2 chimera method.                                        | Choose `pooled` if pseudo-pooling otherwise `consensus` or `none`. | [dada2 denoise-paired](https://docs.qiime2.org/2023.2/plugins/available/dada2/denoise-paired/); [dada2 denoise-single](https://docs.qiime2.org/2023.2/plugins/available/dada2/denoise-single/) |
-| `alignment_method`                                           | Multiple sequence alignment method.                          | Choose `muscle` or `clustalo` for best accuracy or `mafft` for faster results. | [muscle](https://drive5.com/muscle/); [clustalo](http://www.clustal.org/omega/); [mafft](https://docs.qiime2.org/2023.2/plugins/available/alignment/) |
+| `alignment_method`                                           | Multiple sequence alignment method.                          | Choose `muscle` or `clustalo` for best accuracy or `mafft` for faster results. | [muscle](https://www.drive5.com/muscle/); [clustalo](http://www.clustal.org/omega/); [mafft](https://docs.qiime2.org/2023.2/plugins/available/alignment/) |
 | `classify_method`                                            | Taxonomic classification method.                             | Choose `naive-bayes` for best accuracy or `consensus-blast` for faster results. | [feature-classifier](https://docs.qiime2.org/2023.2/plugins/available/feature-classifier/) |
 | `exclude_terms`                                              | Filter terms (taxa) from taxonomy.                           | Specify terms (comma-separated, no spaces) to find in taxonomy and filter out (case-insensitive), or provide a nonsense term to skip this step when filtering. | [taxa filter-seqs](https://docs.qiime2.org/2023.2/plugins/available/taxa/filter-seqs/) |
 | `repseq_min_length` `repseq_max_length`                      | Set minimum and maximum sequence lengths to filter representative sequences by. | Limits are inclusive, i.e., sequences will be retained if greater than or equal to minimum, less than or equal to maximum. Leave defaults (0, 10000) to do no filtering. | link                                                         |
