@@ -57,37 +57,44 @@ Steps 2–4 have *unfiltered* and *filtered* modes, the difference being that in
 
 ### Install
 
-Before you download the Tourmaline commands and directory structure from GitHub, you first need to install QIIME 2, Snakemake, and the other dependencies of Tourmaline. Two options are provided: a native installation on a Mac or Linux system and a Docker image/container. See the [Install](https://github.com/aomlomics/tourmaline/wiki/2-Install) page for more details.
+Before you download the Tourmaline commands and directory structure from GitHub, you first need to install QIIME 2, Snakemake, and the other dependencies of Tourmaline. Two options are provided: a native installation on a Mac or Linux system and a Docker image/container. If you have an Apple Silicon chip (M1, M2 Macs), the instructions to install QIIME 2 vary slightly. See the [Install](https://github.com/aomlomics/tourmaline/wiki/2-Install) page for more details. 
 
 #### Option 1: Native installation
 
-To run Tourmaline natively on a Mac or Linux system, start with a Conda installation of QIIME 2 (for Linux, change "osx" to "linux"):
+To run Tourmaline natively on a Mac (Intel) or Linux system, start with a Conda installation of QIIME 2 (**for Linux, change "osx" to "linux"**):
 
 ```bash
-wget https://data.qiime2.org/distro/core/qiime2-2021.2-py36-osx-conda.yml
-conda env create -n qiime2-2021.2 --file qiime2-2021.2-py36-osx-conda.yml
+wget https://data.qiime2.org/distro/core/qiime2-2023.2-py38-osx-conda.yml
+conda env create -n qiime2-2023.2 --file qiime2-2023.2-py38-osx-conda.yml
 ```
 
 Activate the environment and install the other Conda- or PIP-installable dependencies:
 
 ```
-conda activate qiime2-2021.2
-conda install -c bioconda snakemake biopython muscle clustalo tabulate pandoc tabview
+conda activate qiime2-2023.2
+conda install -c conda-forge -c bioconda snakemake biopython muscle clustalo tabulate
 conda install -c conda-forge deicode
-pip install git+https://github.com/biocore/empress.git
+pip install empress
 qiime dev refresh-cache
+conda install -c bioconda bioconductor-msa bioconductor-odseq
 ```
 
-Finally, open R by entering `R` and install the R dependencies (if prompted, enter "n" to update none of the packages):
+##### Apple Silicon Macs
 
-```R
-if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
-BiocManager::install("msa")
-BiocManager::install("odseq")
+Follow these instructions for Macs with M1/M2 chips. 
+
+**First, set your Terminal application to run in [Rosetta mode](https://academy.bigbinary.com/learn-rubyonrails/setting-up-macos).**
+
+```bash
+wget https://data.qiime2.org/distro/core/qiime2-2023.2-py38-osx-conda.yml
+CONDA_SUBDIR=osx-64 conda env create -n qiime2-2023.2 --file qiime2-2023.2-py38-osx-conda.yml
+conda activate qiime2-2023.2
+conda config --env --set subdir osx-64
 ```
 
-#### Option 2: Docker container
+Then continue to install the other Conda- or PIP-installable dependencies.
+
+#### Option 2: Docker container (NOT UPDATED TO NEW VERSION YET)
 
 To run Tourmaline inside a Docker container:
 
@@ -100,6 +107,12 @@ To run Tourmaline inside a Docker container:
 ```bash
 docker pull aomlomics/tourmaline
 docker run -v $HOME:/data -it aomlomics/tourmaline
+```
+
+If installing on a Mac with an Apple M1 chip, run the Docker image with the `--platform linux/amd64` command. It will take a few minutes for the image to load the first time it is run.
+
+```bash
+docker run --platform linux/amd64 -v $HOME:/data -it aomlomics/tourmaline
 ```
 
 The `-v` (volume) flag above allows you to mount a local file system volume (in this case your home directory) to read/write from your container. Note that symbolic links in a mounted volume will not work.
@@ -132,8 +145,8 @@ Download reference database sequence and taxonomy files, named `refseqs.qza` and
 
 ```bash
 cd tourmaline/01-imported
-wget https://data.qiime2.org/2021.2/common/silva-138-99-seqs-515-806.qza
-wget https://data.qiime2.org/2021.2/common/silva-138-99-tax-515-806.qza
+wget https://data.qiime2.org/2023.2/common/silva-138-99-seqs-515-806.qza
+wget https://data.qiime2.org/2023.2/common/silva-138-99-tax-515-806.qza
 ln -s silva-138-99-seqs-515-806.qza refseqs.qza
 ln -s silva-138-99-tax-515-806.qza reftax.qza
 ```
