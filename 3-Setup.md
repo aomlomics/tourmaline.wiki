@@ -516,35 +516,34 @@ If your amplicon length is shorter than your sequencing read length, you may nee
 
     ```
     qiime cutadapt trim-paired \
---i-demultiplexed-sequences demux-paired-end-18S.qza \
---p-adapter-f AGTAGGTGAACCTGCAGAAGGATC #reverse comp of reverse primer\
---p-adapter-r GACGGGCGGTGTGTAC #reverse comp of fwd primer\
---p-match-read-wildcards \
---p-match-adapter-wildcards \
---verbose \
---o-trimmed-sequences trimmed_remove_primers_wild.qza
+    --i-demultiplexed-sequences demux-paired-end-18S.qza \
+    --p-adapter-f AGTAGGTGAACCTGCAGAAGGATC #reverse comp of reverse primer\
+    --p-adapter-r GACGGGCGGTGTGTAC #reverse comp of fwd primer\
+    --p-match-read-wildcards \
+    --p-match-adapter-wildcards \
+    --verbose \
+    --o-trimmed-sequences trimmed_remove_primers_wild.qza
     ```
 
 3. Run cutadapt again on your trimmed reads, this time trimming primers off the front and only keeping trimmed sequences containing primers.
 
     ```
     qiime cutadapt trim-paired \
---i-demultiplexed-sequences trimmed_remove_primers_wild.qza \
---p-front-f GTACACACCGCCCGTC #forward primer\
---p-front-r TGATCCTTCTGCAGGTTCACCTAC #reverse primer\
---p-match-read-wildcards \
---p-match-adapter-wildcards \
---p-discard-untrimmed \
---verbose \
---o-trimmed-sequences trimmed_remove_primers_wild_2.qza
-
+    --i-demultiplexed-sequences trimmed_remove_primers_wild.qza \
+    --p-front-f GTACACACCGCCCGTC #forward primer\
+    --p-front-r TGATCCTTCTGCAGGTTCACCTAC #reverse primer\
+    --p-match-read-wildcards \
+    --p-match-adapter-wildcards \
+    --p-discard-untrimmed \
+    --verbose \
+    --o-trimmed-sequences trimmed_remove_primers_wild_2.qza
     ```
 
 4. Export trimmed reads back to FASTQ file format in a new folder (18S-trimmed-reads). These reads can now be loaded into Tourmaline. And off you go with the protocol for the trimmed reads. 
 
     ```
     qiime tools export --input-path trimmed_remove_primers_wild_2.qza --output-path 18S-trimmed-reads
-   ```
+    ```
 
 ##### Option 1 (FASTQ manifest and individual fastq.gz files)
 
