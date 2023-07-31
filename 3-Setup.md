@@ -453,7 +453,7 @@ For Snakemake to work with these symbolic links, you may have to run `snakemake 
 
 *List fastq.gz files in a QIIME 2 FASTQ manifest tsv file(s), or use your pre-imported FASTQ QIIME 2 archive file(s).* 
 
-Tourmaline requires that your amplicon sequence data is already demultiplexed. We strongly recommend checking if your sequences have primers prior to running Tourmaline, and either [trimming them yourself](https://github.com/conda/conda/issues/1258) or choosing the appropriate truncation and trimming parameters in the config file.  
+Tourmaline requires that your amplicon sequence data is already demultiplexed. We strongly recommend checking if your sequences have primers prior to running Tourmaline, and either [trimming them yourself](https://github.com/aomlomics/tourmaline/wiki/3-Setup#remove-primers-if-necessary) or choosing the appropriate truncation and trimming parameters in the config file.  
 
 There are two options to provide your sequence data:
 
