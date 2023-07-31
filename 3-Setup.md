@@ -453,11 +453,13 @@ For Snakemake to work with these symbolic links, you may have to run `snakemake 
 
 *List fastq.gz files in a QIIME 2 FASTQ manifest tsv file(s), or use your pre-imported FASTQ QIIME 2 archive file(s).* 
 
-Tourmaline requires that your amplicon sequence data is already demultiplexed. There are two options to provide your sequence data:
+Tourmaline requires that your amplicon sequence data is already demultiplexed. We strongly recommend checking if your sequences have primers prior to running Tourmaline, and either [trimming them yourself](https://github.com/conda/conda/issues/1258) or choosing the appropriate truncation and trimming parameters in the config file.  
+
+There are two options to provide your sequence data:
 
 Option 1 is to keep your data as per-sample fastq.gz files with a FASTQ manifest file and let Tourmaline create the FASTQ archive (.qza) file(s). The FASTQ manifest files—by default named `manifest_se.csv` and `manifest_pe.csv` and found in `00-data`—tell QIIME 2 where to find your FASTQ files and what samples they correspond to. See [QIIME 2 Docs](https://docs.qiime2.org/2023.2/tutorials/importing/#fastq-manifest-formats) for more information on FASTQ manifest files. Hint: Gzipped files like fastq.gz files can be viewed using `zcat` (or `gzcat` on Mac) and `zless`.
 
-Option 2 is to use a pre-imported .qza file (QIIME 2 archive), which already contains your demultiplexed sequences and a manifest file.
+Option 2 is to use a pre-imported .qza file (QIIME 2 archive), which already contains your demultiplexed sequences and a manifest file. 
 
 #### Test data: edit the manifest file to match your filepath
 
@@ -482,7 +484,7 @@ If your sequences are not already demultiplexed, demultiplex them, then gzip the
 
 ##### Remove primers (if necessary)
 
-If primers sequences are present in your sequences, you can use QIIME 2's Cutadapt command to trim the primers. The commands below show how to trim 16S V4-V5 primers from paired-end data and then format the output for Tourmaline processing:
+If primers sequences are present in your sequences, you can use QIIME 2's Cutadapt command to trim the primers. The commands below show how to trim **16S V4-V5 primers** from paired-end data and then format the output for Tourmaline processing:
 
 1. Load paired-end 16S FASTQ files into QIIME 2. FASTQ files are stored in a subfolder (paired_reads). This will result in a .qza file with information on 16S sequences.
 
@@ -493,7 +495,7 @@ If primers sequences are present in your sequences, you can use QIIME 2's Cutada
 2. Run Cutadapt on the demultiplexed 16S reads to remove V4-V5 primers (change to your specific primers). 
 
     ```
-    qiime cutadapt trim-paired --i-demultiplexed-sequences demux-paired-end-16S.qza --p-front-f GTGYCAGCMGCCGCGGTAA --p-adapter-f AAACTYAAAKRAATTGRCGG --p-front-r CCGYCAATTYMTTTRAGTTT --p-adapter-r TTACCGCGGCKGCTGRCAC --verbose --p-error-rate 0.5 --o-trimmed-sequences demux-trimmed-16S.qza
+    qiime cutadapt trim-paired --i-demultiplexed-sequences demux-paired-end-16S.qza --p-front-f GTGYCAGCMGCCGCGGTAA --p-adapter-f AAACTYAAAKRAATTGRCGG --p-front-r CCGYCAATTYMTTTRAGTTT --p-adapter-r TTACCGCGGCKGCTGRCAC --verbose --p-error-rate 0.2 --o-trimmed-sequences demux-trimmed-16S.qza
     ```
 
 3. Export trimmed reads back to FASTQ file format in a new folder (16S-trimmed-reads). These reads can now be loaded into Tourmaline. And off you go with the protocol for the trimmed reads. 
@@ -501,6 +503,48 @@ If primers sequences are present in your sequences, you can use QIIME 2's Cutada
     ```
     qiime tools export --input-path demux-trimmed-16S.qza --output-path 16S-trimmed-reads
     ```
+
+If your amplicon length is shorter than your sequencing read length, you may need to do cutadapt in two steps, for example this strategy for 18S V9 primers with 250 bp paired-end sequencing:  
+
+1. Load paired-end 18S FASTQ files into QIIME 2. FASTQ files are stored in a subfolder (paired_reads). This will result in a .qza file with information on 16S sequences.
+
+    ```
+    qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path paired_reads --input-format CasavaOneEightSingleLanePerSampleDirFmt --output-path demux-paired-end-18S.qza
+    ```
+
+2. Run Cutadapt on the demultiplexed 18S reads to remove V9 primers from the ends of reads (change to your specific primers). 
+
+    ```
+qiime cutadapt trim-paired \
+--i-demultiplexed-sequences demux-paired-end-18S.qza \
+--p-adapter-f AGTAGGTGAACCTGCAGAAGGATC #reverse comp of reverse primer\
+--p-adapter-r GACGGGCGGTGTGTAC #reverse comp of fwd primer\
+--p-match-read-wildcards \
+--p-match-adapter-wildcards \
+--verbose \
+--o-trimmed-sequences trimmed_remove_primers_wild.qza
+    ```
+
+3. Run cutadapt again on your trimmed reads, this time trimming primers off the front and only keeping trimmed sequences containing primers.
+
+```
+qiime cutadapt trim-paired \
+--i-demultiplexed-sequences trimmed_remove_primers_wild.qza \
+--p-front-f GTACACACCGCCCGTC #forward primer\
+--p-front-r TGATCCTTCTGCAGGTTCACCTAC #reverse primer\
+--p-match-read-wildcards \
+--p-match-adapter-wildcards \
+--p-discard-untrimmed \
+--verbose \
+--o-trimmed-sequences trimmed_remove_primers_wild_2.qza
+
+```
+
+4. Export trimmed reads back to FASTQ file format in a new folder (18S-trimmed-reads). These reads can now be loaded into Tourmaline. And off you go with the protocol for the trimmed reads. 
+
+    ```
+    qiime tools export --input-path trimmed_remove_primers_wild_2.qza --output-path 18S-trimmed-reads
+   ```
 
 ##### Option 1 (FASTQ manifest and individual fastq.gz files)
 
